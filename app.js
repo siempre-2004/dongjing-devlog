@@ -49,3 +49,44 @@ if (typeof dialog.showModal === 'function') {
   });
   dialog.addEventListener('close', () => trigger?.focus());
 }
+
+const caseStudy = document.querySelector('[data-case]');
+if (caseStudy) {
+  const visual = caseStudy.querySelector('.case-visual');
+  const progress = caseStudy.querySelector('.case-progress');
+  const play = caseStudy.querySelector('.play-steps');
+  const nav = caseStudy.querySelector('.step-nav');
+  const buttons = [...nav.querySelectorAll('button')];
+  const panels = [...caseStudy.querySelectorAll('.step-content')];
+  let timer = 0, active = 0;
+  const playLabel = english ? '▶ Play the breakdown' : '▶ 播放制作过程';
+  const pauseLabel = english ? 'Ⅱ Pause' : 'Ⅱ 暂停';
+  nav.hidden = false;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play.hidden = false;
+  function stop() {
+    clearInterval(timer);
+    timer = 0;
+    play.textContent = playLabel;
+    play.setAttribute('aria-pressed','false');
+  }
+  function setStep(i) {
+    active = i;
+    visual.dataset.step = i;
+    progress.style.setProperty('--step-width', ((i + 1) / panels.length * 100) + '%');
+    panels.forEach((p,j) => { p.hidden = j !== i; });
+    buttons.forEach((b,j) => b.setAttribute('aria-pressed',String(j === i)));
+  }
+  setStep(0);
+  buttons.forEach((button,i) => button.addEventListener('click', () => { stop(); setStep(i); }));
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    setStep(0);
+    play.textContent = pauseLabel;
+    play.setAttribute('aria-pressed','true');
+    timer = setInterval(() => {
+      if (active >= panels.length - 1) return stop();
+      setStep(active + 1);
+    }, 2900);
+  });
+  window.addEventListener('pagehide', stop);
+}

@@ -8,37 +8,55 @@
 <title>东京梦华录 · 开发手记</title>
 <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
 <link rel="alternate" hreflang="en" href="./en.html">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
+<link rel="stylesheet" href="./scroll.css?v=2">
 <script src="./theme.js"></script>
-<script src="./app.js" defer></script>
+<script src="./app.js?v=2" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#journal">跳到开发手记</a>
+<a class="skip" href="#case">跳到项目拆解</a>
 <header class="wrap"><div class="header-row">
-<a class="brand" href="#top" aria-label="东京梦华录网站首页"><span class="brand-symbol" aria-hidden="true">dj<b>✳</b></span><span class="brand-name">DONGJING<br><small>开发档案</small></span></a>
+<a class="brand" href="#top" aria-label="东京梦华录网站首页"><span class="brand-symbol" aria-hidden="true" lang="zh-CN">汴</span><span class="brand-name">DONGJING<br><small>汴京营造手记</small></span></a>
 <nav class="nav" aria-label="主导航">
-<a href="#journal">开发手记</a><a href="#gallery">画面</a><a href="#roadmap">下一步</a>
+<a href="#case">项目拆解</a><a href="#journal">开发手记</a><a href="#gallery">画面</a><a href="#roadmap">下一步</a>
 <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><span data-theme-label>深色</span></button>
 <a class="lang language-link" style="display:inline-block" href="./en.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
 </nav>
 </div></header>
 <main class="wrap">
-<section class="hero" aria-labelledby="hero-title">
-<div>
-<p class="kicker"><span class="dot" aria-hidden="true"></span>独立游戏 · 开发中</p>
+
+<section class="scroll-hero" aria-labelledby="hero-title">
+<img class="hero-art" src="./assets/bianjing-scroll.webp" alt="" width="1470" height="980" fetchpriority="high">
+<span class="hero-mist" aria-hidden="true"></span><span class="seal-hero" lang="zh-CN" aria-hidden="true">东京</span>
+<div class="scroll-copy">
+<p class="scroll-kicker">北宋汴京 · 1119 · 独立游戏开发</p>
 <h1 id="hero-title">东京梦华录</h1>
-<p class="alternate" lang="en">The Dream of Dongjing</p>
-<p class="hook">最好的时代，也是最坏的时代。</p>
-<p class="intro">故事从 1119 年的汴京开始。你不扮演帝王，只是城里过日子的人。这里记录我怎么搭起这座城、让街上的人动起来，以及哪些试验还没做成。</p>
-<div class="hero-actions"><a class="pill" href="#journal">翻开开发手记 <span aria-hidden="true">↘</span></a><a class="back" href="https://siempre-2004.github.io/#in-progress">回胡哲瀚的作品集 ↗</a></div>
+<p class="scroll-subtitle">汴京营造手记</p>
+<p class="scroll-lede">我想做一座能走进去的汴京。从城门往里走，有过桥买卖的人，也有人只是赶着回家。这个网站记录我是怎么把这座城一点点做出来的。</p>
+<div class="hero-actions"><a class="pill" href="#case">看我怎么做北门 <span aria-hidden="true">↘</span></a><a class="back" href="#gallery">看 UE 画面 ↗</a></div>
 </div>
-<figure>
-<a class="media" href="./assets/palace-axis.webp" data-image><img src="./assets/palace-axis.webp" width="1015" height="683" alt="宫城轴线俯瞰"><span class="image-action" aria-hidden="true">↗</span></a>
-<figcaption class="caption"><span>图 01 · 宫城早期布局 · UE 编辑器截图</span><time datetime="2026-12-06">2026.12.06</time></figcaption>
-</figure>
+<p class="hero-credit">宋式概念插画 · 非实机画面</p>
+</section>
+<p class="hero-index"><span>胡哲瀚 · 个人游戏项目</span><span>UNREAL ENGINE 5 · C++ / BLUEPRINT · BLENDER</span></p>
+
+<section class="band" id="case" aria-labelledby="case-title" data-case>
+<div class="section-head"><div><p class="kicker">卷一 · 环境与关卡设计案例</p><h2 id="case-title">一座北门是怎么搭起来的</h2></div><p>我负责场景布局、建筑拆分和 UE 关卡布置。用四步把北门拆开看，每一步都讲我做了什么、为什么这样做，以及怎么检查。</p></div>
+<div class="case-grid"><figure class="case-visual" data-step="all"><svg viewBox="0 0 730 485" role="img" class="case-drawing" aria-labelledby="diagram-label">
+<title id="diagram-label">北门构件与通行路线示意</title>
+<defs><pattern id="groundgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" stroke="currentColor" opacity=".14" fill="none"/></pattern><pattern id="brick" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h40M0 14h40M11 0v14" fill="none" stroke="#604b38" opacity=".35"/></pattern><pattern id="tile" width="11" height="10" patternUnits="userSpaceOnUse"><path d="M0 0v10" stroke="#e0d8b2" opacity=".30"/></pattern></defs>
+<path fill="url(#groundgrid)" d="M20 20h690v445H20z"/>
+<g class="part site-plan" stroke-linejoin="round"><path d="M98 335 370 228l267 89-244 118Z" fill="#b6b399" stroke="#686d56"/><path d="m106 351 89 31 267-112-31-11m-179 143 261-113 116 39" fill="none" stroke="#eee4c7" stroke-width="7"/><path d="m107 332 266-105 256 86" fill="none" stroke="#6b755e" stroke-width="1.4" stroke-dasharray="5 6"/></g>
+<g class="part stone-base" stroke="#67583f" stroke-width="2" stroke-linejoin="round"><path d="m205 350 170 60 162-80V228l-170-52-162 67Z" fill="#ad997a"/><path d="M205 350 375 410v-99l-170-68Z" fill="#c3ae8e"/><path d="M205 350 375 410v-99l-170-68Z" fill="url(#brick)" stroke="none"/><path d="m375 410 162-80V228l-162 83Z" fill="#8a775e"/><path d="m205 243 162-67 170 52-162 83Z" fill="#d8c7a4"/><path d="m270 373 40 14v-52c-12-35-29-36-40-12Z" fill="#4f5543"/><path d="m224 251 152 55 147-74" fill="none" stroke="#e9dfba" stroke-width="3"/></g>
+<g class="part wood-frame" stroke-linejoin="round"><path d="m260 242 103 37 118-60-106-36Z" fill="#9a6949" stroke="#663d2c" stroke-width="2"/><path d="M277 247v-66m25 75v-67m26 76v-67m29 78v-68m24 63v-65m27 51v-65m26 51v-67m26 53v-68" stroke="#84492e" stroke-width="8"/><path d="m265 174 91 35 120-60-99-32z" fill="#a77350" stroke="#694531" stroke-width="2"/><path d="m276 185 82 30 105-55m-190 70 84 33 106-58" fill="none" stroke="#ad7955" stroke-width="5"/><path d="m314 193 42 16 55-27v-27l-42-13-55 24Z" fill="#945e42" stroke="#694531" stroke-width="2"/></g>
+<g class="part roof-layer" stroke="#3d5247" stroke-width="2" stroke-linejoin="round"><path d="M241 185q64-13 108-69l66-16q21 30 88 51-17 11-143 72-64-10-119-38Z" fill="#68806a"/><path d="M241 185q64-13 108-69l66-16q21 30 88 51-17 11-143 72-64-10-119-38Z" fill="url(#tile)" stroke="none"/><path d="M293 148q52-15 72-51l28-8q15 19 50 31-37 22-87 53-30-6-63-25Z" fill="#597668"/><path d="M293 148q52-15 72-51l28-8q15 19 50 31-37 22-87 53-30-6-63-25Z" fill="url(#tile)" stroke="none"/><path d="m349 116 66-16m-50-3 28-8 M246 186q53 26 111 37l143-71" fill="none" stroke="#d8c699" stroke-width="2.5"/></g>
+<g class="part verification"><path d="M125 367 227 399 285 372 285 346 337 323 385 340 507 281 545 296" class="route-path" fill="none" stroke="#b2432c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 10"/><circle cx="125" cy="367" r="7" fill="#b2432c"/><circle cx="545" cy="296" r="7" fill="#b2432c"/><path d="m555 293 57-34h59m-459-9-38-23h-56" fill="none" stroke="#a94e35" stroke-width="2" stroke-dasharray="3 3"/></g>
+</svg>
+<figcaption>构件关系示意 · 非 UE 模型，非历史复原图</figcaption></figure>
+<div class="case-controls"><div class="step-nav" aria-label="选择制作步骤" hidden><button class="case-tab" type="button" aria-pressed="false">01 定路线</button><button class="case-tab" type="button" aria-pressed="false">02 搭城台</button><button class="case-tab" type="button" aria-pressed="false">03 拆构件</button><button class="case-tab" type="button" aria-pressed="false">04 回到关卡</button></div><div class="case-progress" aria-hidden="true"><i></i></div><div aria-live="polite"><article class="step-content"><p class="kicker">01 / 定路线</p><h3>先画出人怎么进城</h3><p>北门不是一座单独摆在城墙上的楼。先从城外走一遍：在哪里转弯、哪里看见门洞，穿过去之后能不能接上城里的路。入口顺了，再定瓮城和城楼的位置。</p><p class="step-proof">可展示的能力｜关卡布局、入口识别与街区接驳。</p></article><article class="step-content"><p class="kicker">02 / 搭城台</p><h3>先把城台、门洞和围墙搭起来</h3><p>先摆出承托城楼的城台，让门洞、瓮城围墙和外城墙连成一体。高处看布局清不清楚，落到地面看门洞够不够宽、墙体有没有挡住该走的地方。</p><p class="step-proof">可展示的能力｜灰盒搭建、尺度校对和空间衔接。</p></article><article class="step-content"><p class="kicker">03 / 拆构件</p><h3>石头归石头，木头归木头</h3><p>石城台、门洞、木柱梁架和屋顶分开处理。近看再补砖石收边、柱础、托木和椽头。这样改屋檐不用重做城台，后续换一座门，也能先复用合适的构件，再按现场调整。</p><p class="step-proof">可展示的能力｜模块化搭建、近景细化和资产复用。</p></article><article class="step-content"><p class="kicker">04 / 回到关卡</p><h3>回到关卡验收，再决定哪里能复用</h3><p>现有截图能看到城楼、门道和瓮城围合。下一轮要从第三人称视角走一遍入口，再到墙根查碰撞、砖纹尺度和接缝闪烁。这些检查没有在本页被算成已完成，也不等于已推广到整座城。</p><p class="step-proof">可展示的能力｜引擎集成、验收设计与问题追踪。</p></article></div><button class="play-steps" type="button" aria-pressed="false" hidden>▶ 播放制作过程</button></div></div>
+<p class="case-evidence"><a href="#gallery">看北门在 UE 里的实际样子 ↘</a><a href="#roads">看北门出发的步行验收记录 ↘</a></p>
 </section>
 <section class="band" id="metrics" aria-labelledby="metrics-title">
-<div class="section-head"><div><p class="kicker">01 / CHECKPOINTS</p><h2 id="metrics-title">汴京，按数字记</h2></div><p>数字来自 2026 年 12 月的不同施工检查点，不是同一次统计，也不是整个游戏的完成度。</p></div>
+<div class="section-head"><div><p class="kicker">卷二 · 阶段数据</p><h2 id="metrics-title">这座城做到了哪一步</h2></div><p>这些是 12 月不同批次记下来的施工数据。它们能说明各项做到了哪一步，不能拿来算整个游戏做完了几成。</p></div>
 <div class="metrics">
 <dl class="metric"><dt>累计新增道路</dt><dd class="number">2.69 <small>km</small></dd><dd class="note">市内新增路段总计</dd></dl>
 <dl class="metric"><dt>独立建筑类型</dt><dd class="number">43</dd><dd class="note">外围建设检查点，不重复计实例</dd></dl>
@@ -47,31 +65,30 @@
 <div class="progress"><span id="proxy-label">外围旧住宅代理替换 · 190 / 524</span><span>36.3%</span><meter min="0" max="524" value="190" aria-labelledby="proxy-label">190 / 524</meter></div>
 </section>
 <section class="band" id="journal" aria-labelledby="journal-title">
-<div class="section-head"><div><p class="kicker">02 / FIELD NOTES</p><h2 id="journal-title">开发手记</h2></div><p>按主题筛选，展开每条记录查看做了什么、测了什么，还有什么没过关。</p></div>
+<div class="section-head"><div><p class="kicker">卷三 · 开发记录</p><h2 id="journal-title">开发手记</h2></div><p>点开每条记录，可以看到做了什么、怎么测的，还有哪些地方没做完。</p></div>
 <div class="filters" aria-label="手记筛选" hidden><button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button><button class="filter" type="button" data-filter="city" aria-pressed="false">城市建设</button><button class="filter" type="button" data-filter="people" aria-pressed="false">角色动画</button><button class="filter" type="button" data-filter="tech" aria-pressed="false">技术与设计</button></div><p class="live" aria-live="polite" id="filter-result"></p>
-<details class="log-row" data-area="people" id="npc" open><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">书生、店主和脚夫怎么迈出第一步</span></summary><div class="log-copy"><span class="status">V009 · 候选动作</span><p>三名角色各有一组候选起步和停步动作。测试场景用 40 cm/s 的速度驱动角色走过 21 米平地。书生、店主和脚夫的水平滑移速度中位数分别是 0.69、0.70 和 0.55 cm/s。这组数字只反映该测试条件。前一版的手势和姿态仍显僵硬，V009 也还没作为正式动画交付。</p></div></details>
-<details class="log-row" data-area="city" id="palace"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">过了大庆殿，后面还有一座院子</span></summary><div class="log-copy"><span class="status">宫城第五阶段 · 已保存</span><p>重做宣德门的五门道城台和木构门楼，大庆殿保留九开间双檐。宫城后方腾出约 8,712 平方米，向外调整十段后墙，接通旧后苑与新院落。新院落里有七开间后殿、东西配殿和临水书轩。这个入口曾留作第三人称步行验收点。</p></div></details>
-<details class="log-row" data-area="city" id="roads"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">从北门出发，沿城墙走一圈</span></summary><div class="log-copy"><span class="status">路线 C · 阶段记录</span><p>路线 C 从北门引道起步，沿城墙通过 129 个路线点，最后回到起点，中间没有传送。截至这个检查点，新增道路约 2,688.4 米。这个数字只算新增路段，不是环线长度，也不代表骑马和 NPC 导航已经逐段验收。</p></div></details>
+<details class="log-row" data-area="people" id="npc" open><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">让书生、店主和脚夫走得自然一点</span></summary><div class="log-copy"><span class="status">V009 · 候选动作</span><p>上一版的手太僵，走起来像在摆姿势。这次给三个人各做了起步和收步，让他们在测试关卡以 40 厘米/秒走过 21 米平地，再看脚踩住地面时有没有往前滑。书生、店主和脚夫的滑移速度中位数分别是 0.69、0.70 和 0.55 厘米/秒。这只能说明这段平地测试的结果，动作还没换进正式关卡。</p></div></details>
+<details class="log-row" data-area="city" id="palace"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">把宫城后面的院子接起来</span></summary><div class="log-copy"><span class="status">宫城第五阶段 · 已保存</span><p>重做宣德门的五门道城台和木构门楼，大庆殿保留九开间双檐。宫城后方腾出约 8,712 平方米，向外调整十段后墙，接通旧后苑与新院落。新院落里有七开间后殿、东西配殿和临水书轩。这个入口曾留作第三人称步行验收点。</p></div></details>
+<details class="log-row" data-area="city" id="roads"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">从北门出发，沿城墙走一圈</span></summary><div class="log-copy"><span class="status">路线 C · 阶段记录</span><p>从北门引道出发，沿城墙走一整圈，再回到同一个地方。记录里走过了 129 个路线点，中途没有传送。到这个节点为止，全城一共新铺了约 2,688.4 米路，这不是环线本身的长度。骑马和 NPC 走路还得分开测。</p></div></details>
 <details class="log-row" data-area="city" id="districts"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">丰乐楼附近听戏，太学边上买纸</span></summary><div class="log-copy"><span class="status">街区建设 · 阶段记录</span><p>丰乐楼的前场接到瓦舍，戏台、摊位和折线巷围出一小片可走的区域。国子监与太学一侧则做了讲堂、学生居所、三层藏书楼，外面排着书铺和纸墨铺。两片街区要让人走起来就知道自己到了哪儿。</p></div></details>
-<details class="log-row" data-area="city" id="replacement"><summary><time class="date" datetime="2026-12">2026.12</time><span class="log-title">把重复民居从外围街区一点点换掉</span></summary><div class="log-copy"><span class="status">代理替换 · 历史批次</span><p>西侧四片区移除 190 个旧住宅代理，部署 210 座新实例。旧代理起始基数为 524 个，所以这一批的替换比例约为 36.3%。这一阶段累计记录 43 种独立建筑，同一建筑的多个实例不重复计数。</p></div></details>
+<details class="log-row" data-area="city" id="replacement"><summary><time class="date" datetime="2026-12">2026.12</time><span class="log-title">外城民居不能都长一个样</span></summary><div class="log-copy"><span class="status">代理替换 · 历史批次</span><p>西侧四片区移除 190 个旧住宅代理，部署 210 座新实例。旧代理起始基数为 524 个，所以这一批的替换比例约为 36.3%。这一阶段累计记录 43 种独立建筑，同一建筑的多个实例不重复计数。</p></div></details>
 <details class="log-row" data-area="tech" id="audio"><summary><time class="date" datetime="2026-12">2026.12</time><span class="log-title">先把环境声里的重复循环关掉</span></summary><div class="log-copy"><span class="status">音景 · 阶段调整</span><p>停用了 11 个自动循环声源，并关闭主菜单的两条竹风轨。古琴和开场动画音轨继续保留。这里记录的是音源整理，不代表全城声场已经混音完毕。</p></div></details>
-<details class="log-row" data-area="tech" id="vault"><summary><time class="date" datetime="2026-11">2026.11</time><span class="log-title">一米高的墙，为什么还不能翻</span></summary><div class="log-copy"><span class="status">R3 · 运动实验</span><p>R3 用 1 米墙做跨步和支撑翻越实验，设计为每秒 24 帧、共 72 帧，手脚接触错开。第一版没有通过验收，因此没有导出或替换正式的主角攀爬动作。</p></div></details>
+<details class="log-row" data-area="tech" id="vault"><summary><time class="date" datetime="2026-11">2026.11</time><span class="log-title">为什么这段翻墙动作没有用进游戏</span></summary><div class="log-copy"><span class="status">R3 · 运动实验</span><p>R3 用 1 米墙做跨步和支撑翻越实验，设计为每秒 24 帧、共 72 帧，手脚接触错开。第一版没有通过验收，因此没有导出或替换正式的主角攀爬动作。</p></div></details>
 <details class="log-row" data-area="tech" id="vision"><summary><time class="date" datetime="2026-11">2026.11</time><span class="log-title">为什么从 1119 年的一条街开始</span></summary><div class="log-copy"><span class="status">概念记录 · 远期愿景</span><p>早期设计稿把起点放在 1119 年的北宋汴京。玩家先作为城里的普通人生活，再从身边的买卖、邻里和消息感受到时代变化。多人合作属于远期方向，当前目标是先把一段单人的市井生活做成可试玩流程。</p></div></details>
 
 </section>
 <section class="band" id="gallery" aria-labelledby="gallery-title">
-<div class="section-head"><div><p class="kicker">03 / FROM THE EDITOR</p><h2 id="gallery-title">城里的几个瞬间</h2></div><p>取自 2026 年 12 月 6 日的 UE 编辑器，已裁去工具栏。这些是开发画面，不是最终实机。角色动画和新版外城影像待补。</p></div>
-<div class="gallery"><figure class="project"><a class="media" href="./assets/city-grid.webp" data-image><img src="./assets/city-grid.webp" width="1015" height="683" loading="lazy" alt="外围街区鸟瞰"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE VIEWPORT</span><h3>外围街区鸟瞰</h3><p>早期外围街区，住宅的体量和间距仍在调整。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/canal-district.webp" data-image><img src="./assets/canal-district.webp" width="1015" height="683" loading="lazy" alt="河道与沿岸街区"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE VIEWPORT</span><h3>河道与沿岸街区</h3><p>从河岸看街区体量、桥道和屋顶的关系。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/city-gate.webp" data-image><img src="./assets/city-gate.webp" width="1015" height="683" loading="lazy" alt="城楼近景"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE VIEWPORT</span><h3>城楼近景</h3><p>编辑器里观察城楼与周边建筑的体量。</p></figcaption></figure></div>
-</section>
+<div class="section-head"><div><p class="kicker">卷四 · UE 开发画面</p><h2 id="gallery-title">北门装进关卡之后</h2></div><p>这三张是 12 月 10 日的 UE 编辑器截图，只裁掉工具栏和边缘。它们不是卷首插画，也不是正式实机宣传图。角色动作和整圈新外城的影像还没放上来。</p></div>
+<div class="gallery"><figure class="project"><a class="media" href="./assets/gate-close.webp" data-image><img src="./assets/gate-close.webp" loading="lazy" alt="城楼正面"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE EDITOR</span><h3>城楼正面</h3><p>近看石城台、拱门和上方的木楼。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/gate-approach.webp" data-image><img src="./assets/gate-approach.webp" loading="lazy" alt="从城外看入口"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE EDITOR</span><h3>从城外看入口</h3><p>看城楼、门前通道和两侧城墙怎么接在一起。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/gate-ward.webp" data-image><img src="./assets/gate-ward.webp" loading="lazy" alt="从上面看瓮城"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE EDITOR</span><h3>从上面看瓮城</h3><p>门楼、围墙和院内转向空间在同一张图里。</p></figcaption></figure></div></section>
 <section class="band" id="roadmap" aria-labelledby="roadmap-title">
-<div class="section-head"><div><p class="kicker">04 / ROADMAP</p><h2 id="roadmap-title">接下来做什么</h2></div><p>按开发顺序整理，不设公开发布日期。</p></div>
+<div class="section-head"><div><p class="kicker">卷五 · 后续计划</p><h2 id="roadmap-title">接下来做什么</h2></div><p>先把城里的一段路和人物互动做成能玩的内容，水路和联机留在后面。</p></div>
 <div class="road">
 <article><p class="road-status">01 / 已有阶段成果</p><h3>把地标接成一座城市</h3><p>北门环路已有连续步行记录，宫城后苑与新院落已接通。</p></article>
-<article><p class="road-status">02 / 近期</p><h3>让外城和街坊活起来</h3><p>继续处理中间街区和外城近景。重测步行、骑马及 NPC 路线，打磨起停和手势，再把街巷与互动串成一段可试玩流程。</p></article>
+<article><p class="road-status">02 / 近期</p><h3>补齐外城街区和人物动作</h3><p>继续处理中间街区和外城近景。重测步行、骑马及 NPC 路线，打磨起停和手势，再把街巷与互动串成一段可试玩流程。</p></article>
 <article><p class="road-status">03 / 远期愿景</p><h3>把故事带到水上</h3><p>杭州水路与多人合作保留为后续方向，不作为当前版本的功能承诺。</p></article>
 </div>
 </section>
-<footer class="footer"><span>© 2026 胡哲瀚 · Zhehan Hu</span><a href="https://siempre-2004.github.io/#in-progress">个人作品集与开发记录来源 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<footer class="footer"><span>© 2026 胡哲瀚 · Zhehan Hu</span><a href="https://siempre-2004.github.io/#in-progress">回到我的个人作品集 ↗</a><a href="#top">回到顶部 ↑</a></footer>
 </main>
 <dialog id="lightbox" aria-label="放大截图"><form method="dialog"><button>关闭 ×</button></form><img alt=""></dialog>
 </body>
