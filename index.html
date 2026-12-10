@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5ef">
+<meta name="description" content="胡哲瀚的独立游戏开发手记。记录北宋汴京的街区、人物动画与技术实验。">
+<title>东京梦华录 · 开发手记</title>
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="alternate" hreflang="en" href="./en.html">
+<link rel="stylesheet" href="./style.css">
+<script src="./theme.js"></script>
+<script src="./app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#journal">跳到开发手记</a>
+<header class="wrap"><div class="header-row">
+<a class="brand" href="#top" aria-label="东京梦华录网站首页"><span class="brand-symbol" aria-hidden="true">dj<b>✳</b></span><span class="brand-name">DONGJING<br><small>开发档案</small></span></a>
+<nav class="nav" aria-label="主导航">
+<a href="#journal">开发手记</a><a href="#gallery">画面</a><a href="#roadmap">下一步</a>
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"><span data-theme-label>深色</span></button>
+<a class="lang language-link" style="display:inline-block" href="./en.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div>
+<p class="kicker"><span class="dot" aria-hidden="true"></span>独立游戏 · 开发中</p>
+<h1 id="hero-title">东京梦华录</h1>
+<p class="alternate" lang="en">The Dream of Dongjing</p>
+<p class="hook">最好的时代，也是最坏的时代。</p>
+<p class="intro">故事从 1119 年的汴京开始。你不扮演帝王，只是城里过日子的人。这里记录我怎么搭起这座城、让街上的人动起来，以及哪些试验还没做成。</p>
+<div class="hero-actions"><a class="pill" href="#journal">翻开开发手记 <span aria-hidden="true">↘</span></a><a class="back" href="https://siempre-2004.github.io/#in-progress">回胡哲瀚的作品集 ↗</a></div>
+</div>
+<figure>
+<a class="media" href="./assets/palace-axis.webp" data-image><img src="./assets/palace-axis.webp" width="1015" height="683" alt="宫城轴线俯瞰"><span class="image-action" aria-hidden="true">↗</span></a>
+<figcaption class="caption"><span>图 01 · 宫城早期布局 · UE 编辑器截图</span><time datetime="2026-12-06">2026.12.06</time></figcaption>
+</figure>
+</section>
+<section class="band" id="metrics" aria-labelledby="metrics-title">
+<div class="section-head"><div><p class="kicker">01 / CHECKPOINTS</p><h2 id="metrics-title">汴京，按数字记</h2></div><p>数字来自 2026 年 12 月的不同施工检查点，不是同一次统计，也不是整个游戏的完成度。</p></div>
+<div class="metrics">
+<dl class="metric"><dt>累计新增道路</dt><dd class="number">2.69 <small>km</small></dd><dd class="note">市内新增路段总计</dd></dl>
+<dl class="metric"><dt>独立建筑类型</dt><dd class="number">43</dd><dd class="note">外围建设检查点，不重复计实例</dd></dl>
+<dl class="metric"><dt>宫城后方新增平地</dt><dd class="number">8,712 <small>m²</small></dd><dd class="note">宫城第五阶段</dd></dl>
+</div>
+<div class="progress"><span id="proxy-label">外围旧住宅代理替换 · 190 / 524</span><span>36.3%</span><meter min="0" max="524" value="190" aria-labelledby="proxy-label">190 / 524</meter></div>
+</section>
+<section class="band" id="journal" aria-labelledby="journal-title">
+<div class="section-head"><div><p class="kicker">02 / FIELD NOTES</p><h2 id="journal-title">开发手记</h2></div><p>按主题筛选，展开每条记录查看做了什么、测了什么，还有什么没过关。</p></div>
+<div class="filters" aria-label="手记筛选" hidden><button class="filter" type="button" data-filter="all" aria-pressed="true">全部</button><button class="filter" type="button" data-filter="city" aria-pressed="false">城市建设</button><button class="filter" type="button" data-filter="people" aria-pressed="false">角色动画</button><button class="filter" type="button" data-filter="tech" aria-pressed="false">技术与设计</button></div><p class="live" aria-live="polite" id="filter-result"></p>
+<details class="log-row" data-area="people" id="npc" open><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">书生、店主和脚夫怎么迈出第一步</span></summary><div class="log-copy"><span class="status">V009 · 候选动作</span><p>三名角色各有一组候选起步和停步动作。测试场景用 40 cm/s 的速度驱动角色走过 21 米平地。书生、店主和脚夫的水平滑移速度中位数分别是 0.69、0.70 和 0.55 cm/s。这组数字只反映该测试条件。前一版的手势和姿态仍显僵硬，V009 也还没作为正式动画交付。</p></div></details>
+<details class="log-row" data-area="city" id="palace"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">过了大庆殿，后面还有一座院子</span></summary><div class="log-copy"><span class="status">宫城第五阶段 · 已保存</span><p>重做宣德门的五门道城台和木构门楼，大庆殿保留九开间双檐。宫城后方腾出约 8,712 平方米，向外调整十段后墙，接通旧后苑与新院落。新院落里有七开间后殿、东西配殿和临水书轩。这个入口曾留作第三人称步行验收点。</p></div></details>
+<details class="log-row" data-area="city" id="roads"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">从北门出发，沿城墙走一圈</span></summary><div class="log-copy"><span class="status">路线 C · 阶段记录</span><p>路线 C 从北门引道起步，沿城墙通过 129 个路线点，最后回到起点，中间没有传送。截至这个检查点，新增道路约 2,688.4 米。这个数字只算新增路段，不是环线长度，也不代表骑马和 NPC 导航已经逐段验收。</p></div></details>
+<details class="log-row" data-area="city" id="districts"><summary><time class="date" datetime="2026-12-09">2026.12.09</time><span class="log-title">丰乐楼附近听戏，太学边上买纸</span></summary><div class="log-copy"><span class="status">街区建设 · 阶段记录</span><p>丰乐楼的前场接到瓦舍，戏台、摊位和折线巷围出一小片可走的区域。国子监与太学一侧则做了讲堂、学生居所、三层藏书楼，外面排着书铺和纸墨铺。两片街区要让人走起来就知道自己到了哪儿。</p></div></details>
+<details class="log-row" data-area="city" id="replacement"><summary><time class="date" datetime="2026-12">2026.12</time><span class="log-title">把重复民居从外围街区一点点换掉</span></summary><div class="log-copy"><span class="status">代理替换 · 历史批次</span><p>西侧四片区移除 190 个旧住宅代理，部署 210 座新实例。旧代理起始基数为 524 个，所以这一批的替换比例约为 36.3%。这一阶段累计记录 43 种独立建筑，同一建筑的多个实例不重复计数。</p></div></details>
+<details class="log-row" data-area="tech" id="audio"><summary><time class="date" datetime="2026-12">2026.12</time><span class="log-title">先把环境声里的重复循环关掉</span></summary><div class="log-copy"><span class="status">音景 · 阶段调整</span><p>停用了 11 个自动循环声源，并关闭主菜单的两条竹风轨。古琴和开场动画音轨继续保留。这里记录的是音源整理，不代表全城声场已经混音完毕。</p></div></details>
+<details class="log-row" data-area="tech" id="vault"><summary><time class="date" datetime="2026-11">2026.11</time><span class="log-title">一米高的墙，为什么还不能翻</span></summary><div class="log-copy"><span class="status">R3 · 运动实验</span><p>R3 用 1 米墙做跨步和支撑翻越实验，设计为每秒 24 帧、共 72 帧，手脚接触错开。第一版没有通过验收，因此没有导出或替换正式的主角攀爬动作。</p></div></details>
+<details class="log-row" data-area="tech" id="vision"><summary><time class="date" datetime="2026-11">2026.11</time><span class="log-title">为什么从 1119 年的一条街开始</span></summary><div class="log-copy"><span class="status">概念记录 · 远期愿景</span><p>早期设计稿把起点放在 1119 年的北宋汴京。玩家先作为城里的普通人生活，再从身边的买卖、邻里和消息感受到时代变化。多人合作属于远期方向，当前目标是先把一段单人的市井生活做成可试玩流程。</p></div></details>
+
+</section>
+<section class="band" id="gallery" aria-labelledby="gallery-title">
+<div class="section-head"><div><p class="kicker">03 / FROM THE EDITOR</p><h2 id="gallery-title">城里的几个瞬间</h2></div><p>取自 2026 年 12 月 6 日的 UE 编辑器，已裁去工具栏。这些是开发画面，不是最终实机。角色动画和新版外城影像待补。</p></div>
+<div class="gallery"><figure class="project"><a class="media" href="./assets/city-grid.webp" data-image><img src="./assets/city-grid.webp" width="1015" height="683" loading="lazy" alt="外围街区鸟瞰"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE VIEWPORT</span><h3>外围街区鸟瞰</h3><p>早期外围街区，住宅的体量和间距仍在调整。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/canal-district.webp" data-image><img src="./assets/canal-district.webp" width="1015" height="683" loading="lazy" alt="河道与沿岸街区"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE VIEWPORT</span><h3>河道与沿岸街区</h3><p>从河岸看街区体量、桥道和屋顶的关系。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/city-gate.webp" data-image><img src="./assets/city-gate.webp" width="1015" height="683" loading="lazy" alt="城楼近景"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE VIEWPORT</span><h3>城楼近景</h3><p>编辑器里观察城楼与周边建筑的体量。</p></figcaption></figure></div>
+</section>
+<section class="band" id="roadmap" aria-labelledby="roadmap-title">
+<div class="section-head"><div><p class="kicker">04 / ROADMAP</p><h2 id="roadmap-title">接下来做什么</h2></div><p>按开发顺序整理，不设公开发布日期。</p></div>
+<div class="road">
+<article><p class="road-status">01 / 已有阶段成果</p><h3>把地标接成一座城市</h3><p>北门环路已有连续步行记录，宫城后苑与新院落已接通。</p></article>
+<article><p class="road-status">02 / 近期</p><h3>让外城和街坊活起来</h3><p>继续处理中间街区和外城近景。重测步行、骑马及 NPC 路线，打磨起停和手势，再把街巷与互动串成一段可试玩流程。</p></article>
+<article><p class="road-status">03 / 远期愿景</p><h3>把故事带到水上</h3><p>杭州水路与多人合作保留为后续方向，不作为当前版本的功能承诺。</p></article>
+</div>
+</section>
+<footer class="footer"><span>© 2026 胡哲瀚 · Zhehan Hu</span><a href="https://siempre-2004.github.io/#in-progress">个人作品集与开发记录来源 ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog id="lightbox" aria-label="放大截图"><form method="dialog"><button>关闭 ×</button></form><img alt=""></dialog>
+</body>
+</html>
