@@ -6,3 +6,24 @@ body{background-image:repeating-linear-gradient(100deg,transparent 0 11px,#a9956
 @media(max-width:860px){.case-grid{grid-template-columns:1fr}.case-visual{border-right:0;border-bottom:1px solid var(--line);min-height:0}.case-drawing{max-height:385px}.step-content{min-height:0}.scroll-copy{max-width:66%}}
 @media(max-width:580px){.scroll-hero{min-height:520px;align-content:end}.hero-art{object-position:68% 30%}.scroll-hero::after{background:linear-gradient(0deg,#eee4d1 3%,#eee4d1ed 23%,#eee4d175 52%,transparent 77%)}.scroll-copy{max-width:none;padding:20px 21px 57px}.scroll-copy h1{font-size:clamp(2.85rem,11.5vw,4.6rem)}.scroll-lede{margin-top:10px}.hero-actions{margin-top:15px;gap:9px}.seal-hero{top:12px;right:12px}.hero-credit{bottom:10px;right:11px}.hero-index{margin-bottom:27px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.play-steps{display:none}}
+
+/* Photo movement belongs to the frames, never to a simulated UE scene. */
+#gallery .project{position:relative;min-width:0}.gallery .media{background:#272e24;transform:translateZ(0);overflow:hidden}
+.gallery .project:nth-child(1) img{object-position:50% 29%}.gallery .project:nth-child(2) img{object-position:50% 58%}.gallery .project:nth-child(3) img{object-position:50% 52%}
+.gallery .media::before,.gallery .media::after{content:"";position:absolute;z-index:1;pointer-events:none}.gallery .media::before{inset:9px;border:1px solid #ecdfbe8c;opacity:0;transition:opacity .45s}.gallery .media::after{left:0;bottom:0;height:2px;width:100%;background:#d0aa62;transform:scaleX(0);transform-origin:left;transition:transform .56s}
+.gallery .media:is(:hover,:focus-visible)::before{opacity:1}.gallery .media:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+.gallery .media:is(:hover,:focus-visible) img{transform:scale(1.09) translateY(2%);filter:saturate(.99)}
+.gallery .media .image-action{z-index:2}
+@media(prefers-reduced-motion:no-preference){
+ .gallery.is-unfolding .project{animation:gallery-unfold .78s cubic-bezier(.2,.62,.25,1) both}
+ .gallery.is-unfolding .project:nth-child(2){animation-delay:.13s}
+ .gallery.is-unfolding .project:nth-child(3){animation-delay:.26s}
+ @keyframes gallery-unfold{from{opacity:0;transform:translateY(14px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+ #lightbox .viewer-image.is-entering{animation:frame-enter .36s ease both}
+ @keyframes frame-enter{from{opacity:.18;transform:translateX(var(--slide-from,10px))}to{opacity:1;transform:none}}
+}
+#lightbox{padding:clamp(9px,2vw,18px)}#lightbox .viewer-image{margin-inline:auto;max-height:min(72vh,760px);max-width:min(80vw,1000px);width:auto;height:auto;touch-action:pan-y}
+#lightbox .viewer-bar{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:10px}
+#lightbox .viewer-caption{color:var(--muted);font-size:clamp(.78rem,1.6vw,.93rem);min-width:0}
+#lightbox .viewer-controls{display:flex;gap:6px;flex:none}#lightbox .viewer-controls button{margin:0;min-width:42px;min-height:38px;border-radius:3px}
+@media(max-width:470px){#lightbox .viewer-bar{gap:6px}#lightbox .viewer-controls button{min-width:35px;padding-inline:8px}}

@@ -30,25 +30,82 @@ for (const link of document.querySelectorAll('.language-link')) {
     link.href = target.href;
   });
 }
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const gallery = document.querySelector('#gallery .gallery');
+if (gallery && 'IntersectionObserver' in window && !motion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    if (!motion.matches && !gallery.matches(':focus-within')) gallery.classList.add('is-unfolding');
+    observer.disconnect();
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  observer.observe(gallery);
+}
 const dialog = document.getElementById('lightbox');
 if (typeof dialog.showModal === 'function') {
-  let trigger;
-  for (const link of document.querySelectorAll('[data-image]')) {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      trigger = link;
-      const img = dialog.querySelector('img');
-      img.src = link.href;
-      img.alt = link.querySelector('img').alt;
-      dialog.showModal();
+  const photos = [...document.querySelectorAll('#gallery [data-image]')];
+  const img = dialog.querySelector('.viewer-image');
+  const caption = dialog.querySelector('.viewer-caption');
+  const controls = dialog.querySelector('.viewer-controls');
+  let trigger, active = 0, transitionFrame = 0, touchStart;
+  controls.hidden = photos.length < 2;
+  function showPhoto(index, direction = 0) {
+    active = (index + photos.length) % photos.length;
+    const link = photos[active];
+    img.src = link.href;
+    img.alt = link.querySelector('img').alt;
+    caption.textContent = (active + 1) + ' / ' + photos.length + ' · ' + img.alt;
+    cancelAnimationFrame(transitionFrame);
+    img.classList.remove('is-entering');
+    img.style.setProperty('--slide-from', (direction < 0 ? -12 : 12) + 'px');
+    if (!motion.matches) transitionFrame = requestAnimationFrame(() => img.classList.add('is-entering'));
+  }
+  photos.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    trigger = link;
+    showPhoto(index);
+    dialog.showModal();
+  }));
+  for (const button of controls.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const step = Number(button.dataset.viewerStep);
+      showPhoto(active + step, step);
     });
   }
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    showPhoto(active + step, step);
   });
-  dialog.addEventListener('close', () => trigger?.focus());
+  img.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { touchStart = null; return; }
+    const point = event.touches[0];
+    touchStart = {x: point.clientX, y: point.clientY};
+  }, {passive:true});
+  img.addEventListener('touchcancel', () => { touchStart = null; });
+  img.addEventListener('touchend', event => {
+    if (!touchStart || !event.changedTouches.length) return;
+    const point = event.changedTouches[0];
+    const dx = point.clientX - touchStart.x, dy = point.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const step = dx > 0 ? -1 : 1;
+    showPhoto(active + step, step);
+  }, {passive:true});
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    touchStart = null;
+    trigger?.focus();
+  });
 }
+
 
 const caseStudy = document.querySelector('[data-case]');
 if (caseStudy) {
