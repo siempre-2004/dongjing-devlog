@@ -119,3 +119,28 @@ body::before{
  .hero-art{mask-image:linear-gradient(110deg,#000 0 65%,#000a 90%,#0006 100%)}
  .scroll-hero::after{background:linear-gradient(0deg,#eee4d1 3%,#eee4d1ed 23%,#eee4d175 52%,transparent 77%)}
 }
+
+/* The diagonal page-wide weave moves independently from the opening scroll. */
+body::after{
+ content:"";position:fixed;inset:-7% -9%;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(100deg,transparent 0 25px,#53754a08 27px,#53754a42 28px,#53754a25 30px,transparent 34px 42px);
+ -webkit-mask-image:linear-gradient(152deg,transparent 0%,#0005 10%,#000 24%,#0003 42%,#000 60%,#0004 75%,transparent 95%);
+ mask-image:linear-gradient(152deg,transparent 0%,#0005 10%,#000 24%,#0003 42%,#000 60%,#0004 75%,transparent 95%);
+ -webkit-mask-size:220% 170%;
+ mask-size:220% 170%;
+ -webkit-mask-position:32% 38%;
+ mask-position:32% 38%;
+ animation:weave-drift 10s ease-in-out infinite alternate, weave-light 14s ease-in-out infinite alternate;
+}
+[data-theme=dark] body::after{
+ background:repeating-linear-gradient(100deg,transparent 0 25px,#98bd7410 26px,#a1c5824a 28px,#89b46733 30px,#66884f0b 33px,transparent 36px 42px);
+}
+@keyframes weave-drift{
+ from{transform:translate3d(-2.1%,-1.2%,0)}
+ to{transform:translate3d(2.1%,1.2%,0)}
+}
+@keyframes weave-light{
+ from{-webkit-mask-position:64% 69%;mask-position:64% 69%;opacity:.67}
+ to{-webkit-mask-position:13% 31%;mask-position:13% 31%;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none;opacity:.64}}
