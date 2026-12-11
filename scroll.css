@@ -28,19 +28,8 @@ body{line-height:1.75}.wrap{width:min(100%,1370px);padding-inline:5%}.header-row
 #lightbox .viewer-controls{display:flex;gap:6px;flex:none}#lightbox .viewer-controls button{margin:0;min-width:42px;min-height:38px;border-radius:3px}
 @media(max-width:470px){#lightbox .viewer-bar{gap:6px}#lightbox .viewer-controls button{min-width:35px;padding-inline:8px}}
 
-/* A quiet breeze in the painted scene, with ink wash behind the page. */
+/* The opening scroll has its own painted breeze; the page has a separate ink wash. */
 body{position:relative;isolation:isolate}
-body::before{
- content:"";position:fixed;z-index:-1;inset:-13%;pointer-events:none;
- background:radial-gradient(ellipse at 89% 19%,#81977230,transparent 42%),
-            radial-gradient(ellipse at 12% 70%,#a28e5230,transparent 45%);
- animation:paper-light 28s ease-in-out infinite alternate;
-}
-[data-theme=dark] body::before{
- background:radial-gradient(ellipse at 92% 22%,#64785832,transparent 43%),
-            radial-gradient(ellipse at 11% 69%,#4e684c36,transparent 46%);
-}
-@keyframes paper-light{from{opacity:.84}to{opacity:.96}}
 .scroll-hero{
  border-color:transparent;
  border-radius:clamp(8px,1.15vw,17px) clamp(12px,1.55vw,23px) clamp(9px,1.05vw,16px) clamp(13px,1.6vw,24px);
@@ -120,12 +109,49 @@ body::before{
  .scroll-hero::after{background:linear-gradient(0deg,#eee4d1 3%,#eee4d1ed 23%,#eee4d175 52%,transparent 77%)}
 }
 
-/* Still diagonal fibres behind the reading surface. Only the ambient light breathes. */
+/* Two ink-cloud depths, with no repeat pattern. Quiet movement stays outside the scroll art. */
+body{
+ background-image:radial-gradient(ellipse at 51% 50%,transparent 32%,#55694c10 100%);
+ background-attachment:fixed;
+ --far-cloud:linear-gradient(155deg,#687c63,#91a18a 50%,#788267);
+ --near-cloud:linear-gradient(154deg,#a5a892,#738c78 43%,#a6a690);
+ --far-cloud-low:.15;--far-cloud-high:.26;
+ --near-cloud-low:.11;--near-cloud-high:.22;
+}
+[data-theme=dark] body{
+ background-image:radial-gradient(ellipse at 48% 44%,#17211a00 38%,#0d16136b 100%);
+ --far-cloud:linear-gradient(151deg,#829f87,#9eae98 47%,#839782);
+ --near-cloud:linear-gradient(160deg,#aeb4a0,#8ea995 51%,#adb29a);
+ --far-cloud-low:.15;--far-cloud-high:.29;
+ --near-cloud-low:.12;--near-cloud-high:.25;
+}
+body::before,body::after{
+ content:"";position:fixed;inset:-8% -10%;z-index:-1;pointer-events:none;
+ -webkit-mask-size:100% 100%;mask-size:100% 100%;
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+body::before{
+ background:var(--far-cloud);opacity:var(--far-cloud-low);
+ --cloud-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20850%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22ink%22%3E%3Cstop%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.78%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%22wash%22%20x%3D%22-24%25%22%20y%3D%22-60%25%22%20width%3D%22148%25%22%20height%3D%22225%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.005%20.013%22%20numOctaves%3D%223%22%20seed%3D%2231%22%20result%3D%22grain%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22grain%22%20scale%3D%22108%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%223.2%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23ink%29%22%20filter%3D%22url%28%23wash%29%22%3E%3Cellipse%20cx%3D%22273%22%20cy%3D%22184%22%20rx%3D%22306%22%20ry%3D%2295%22%20opacity%3D%220.67%22%20transform%3D%22rotate%28-9%20273%20184%29%22%2F%3E%3Cellipse%20cx%3D%22102%22%20cy%3D%22150%22%20rx%3D%22188%22%20ry%3D%2263%22%20opacity%3D%220.56%22%20transform%3D%22rotate%283%20102%20150%29%22%2F%3E%3Cellipse%20cx%3D%22430%22%20cy%3D%22176%22%20rx%3D%22190%22%20ry%3D%2249%22%20opacity%3D%220.39%22%20transform%3D%22rotate%28-9%20430%20176%29%22%2F%3E%3Cellipse%20cx%3D%22565%22%20cy%3D%22328%22%20rx%3D%22305%22%20ry%3D%2274%22%20opacity%3D%220.26%22%20transform%3D%22rotate%28-13%20565%20328%29%22%2F%3E%3Cellipse%20cx%3D%22959%22%20cy%3D%22390%22%20rx%3D%22322%22%20ry%3D%2292%22%20opacity%3D%220.68%22%20transform%3D%22rotate%288%20959%20390%29%22%2F%3E%3Cellipse%20cx%3D%221118%22%20cy%3D%22353%22%20rx%3D%22187%22%20ry%3D%2260%22%20opacity%3D%220.54%22%20transform%3D%22rotate%28-4%201118%20353%29%22%2F%3E%3Cellipse%20cx%3D%22841%22%20cy%3D%22437%22%20rx%3D%22238%22%20ry%3D%2253%22%20opacity%3D%220.39%22%20transform%3D%22rotate%2810%20841%20437%29%22%2F%3E%3Cellipse%20cx%3D%22235%22%20cy%3D%22754%22%20rx%3D%22331%22%20ry%3D%2277%22%20opacity%3D%220.65%22%20transform%3D%22rotate%28-9%20235%20754%29%22%2F%3E%3Cellipse%20cx%3D%22390%22%20cy%3D%22733%22%20rx%3D%22179%22%20ry%3D%2252%22%20opacity%3D%220.27%22%20transform%3D%22rotate%287%20390%20733%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ -webkit-mask-image:var(--cloud-shape);mask-image:var(--cloud-shape);
+ animation:ink-cloud-distant 22s ease-in-out infinite alternate;
+}
 body::after{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:repeating-linear-gradient(100deg,transparent 0 25px,#53754a0c 28px,#53754a0a 30px,transparent 34px 42px);
+ background:var(--near-cloud);opacity:var(--near-cloud-low);
+ --cloud-shape:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20850%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22ink%22%3E%3Cstop%20stop-color%3D%22white%22%2F%3E%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22white%22%20stop-opacity%3D%22.78%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22white%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%22wash%22%20x%3D%22-24%25%22%20y%3D%22-60%25%22%20width%3D%22148%25%22%20height%3D%22225%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.005%20.013%22%20numOctaves%3D%223%22%20seed%3D%2267%22%20result%3D%22grain%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22grain%22%20scale%3D%22108%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%223.2%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url%28%23ink%29%22%20filter%3D%22url%28%23wash%29%22%3E%3Cellipse%20cx%3D%221076%22%20cy%3D%22103%22%20rx%3D%22260%22%20ry%3D%2263%22%20opacity%3D%220.65%22%20transform%3D%22rotate%28-9%201076%20103%29%22%2F%3E%3Cellipse%20cx%3D%22961%22%20cy%3D%22113%22%20rx%3D%22183%22%20ry%3D%2243%22%20opacity%3D%220.38%22%20transform%3D%22rotate%287%20961%20113%29%22%2F%3E%3Cellipse%20cx%3D%221102%22%20cy%3D%22150%22%20rx%3D%22242%22%20ry%3D%2258%22%20opacity%3D%220.43%22%20transform%3D%22rotate%28-13%201102%20150%29%22%2F%3E%3Cellipse%20cx%3D%22132%22%20cy%3D%22454%22%20rx%3D%22233%22%20ry%3D%2274%22%20opacity%3D%220.58%22%20transform%3D%22rotate%2812%20132%20454%29%22%2F%3E%3Cellipse%20cx%3D%22170%22%20cy%3D%22486%22%20rx%3D%22211%22%20ry%3D%2252%22%20opacity%3D%220.31%22%20transform%3D%22rotate%28-8%20170%20486%29%22%2F%3E%3Cellipse%20cx%3D%22420%22%20cy%3D%22533%22%20rx%3D%22233%22%20ry%3D%2257%22%20opacity%3D%220.3%22%20transform%3D%22rotate%289%20420%20533%29%22%2F%3E%3Cellipse%20cx%3D%221002%22%20cy%3D%22692%22%20rx%3D%22325%22%20ry%3D%2274%22%20opacity%3D%220.6%22%20transform%3D%22rotate%28-12%201002%20692%29%22%2F%3E%3Cellipse%20cx%3D%221120%22%20cy%3D%22666%22%20rx%3D%22228%22%20ry%3D%2267%22%20opacity%3D%220.41%22%20transform%3D%22rotate%287%201120%20666%29%22%2F%3E%3Cellipse%20cx%3D%22923%22%20cy%3D%22747%22%20rx%3D%22222%22%20ry%3D%2250%22%20opacity%3D%220.4%22%20transform%3D%22rotate%28-8%20923%20747%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ -webkit-mask-image:var(--cloud-shape);mask-image:var(--cloud-shape);
+ animation:ink-cloud-near 17s -6s ease-in-out infinite alternate;
 }
-[data-theme=dark] body::after{
- background:repeating-linear-gradient(100deg,transparent 0 25px,#95b67e12 28px,#7896630c 30px,transparent 34px 42px);
+@keyframes ink-cloud-distant{
+ 0%{transform:translate3d(-3%,1%,0) scale(1);opacity:var(--far-cloud-low)}
+ 53%{opacity:var(--far-cloud-high)}
+ 100%{transform:translate3d(3%,-1%,0) scale(1.055);opacity:var(--far-cloud-low)}
 }
-@media(prefers-reduced-motion:reduce){body::before{opacity:.90}}
+@keyframes ink-cloud-near{
+ from{transform:translate3d(3%,1.4%,0);opacity:var(--near-cloud-low)}
+ to{transform:translate3d(-3.6%,-1.1%,0);opacity:var(--near-cloud-high)}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before{opacity:.18}
+ body::after{opacity:.14}
+}
