@@ -147,3 +147,93 @@ if (caseStudy) {
   });
   window.addEventListener('pagehide', stop);
 }
+
+// Painted willow leaves and catkins drift within the scroll, behind the text veil.
+(() => {
+  const hero = document.querySelector('.scroll-hero');
+  const mist = hero?.querySelector('.hero-mist');
+  if (!mist) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hero-breeze';
+  canvas.setAttribute('aria-hidden','true');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  mist.after(canvas);
+
+  let seed = 1119;
+  const rand = () => ((seed = (Math.imul(seed,1664525)+1013904223) >>> 0) / 4294967296);
+  const flecks = Array.from({length:30}, (_, i) => ({
+    x: .16+.84*rand(), y: rand(), depth: rand(), phase:rand()*Math.PI*2,
+    angle:rand()*Math.PI*2, kind: i%3===0 ? 'catkin' : 'leaf',
+    hue: i%4===0 ? '#a38650' : i%2 ? '#718056' : '#8d9360'
+  }));
+  let w=0, h=0, dpr=1, frame=0, visible=true, last=0, t=0;
+  const wrap = (x, m) => ((x % m) + m) % m;
+  function draw() {
+    if (!w || !h) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const gust = Math.sin(t*.28)*16 + Math.sin(t*.62)*11;
+    const budget = w < 590 ? 17 : flecks.length;
+    for (let i=0;i<budget;i++) {
+      const p=flecks[i], depth=p.depth;
+      const x=wrap(p.x*(w+90) + t*(7+depth*19) + gust + Math.sin(t*.84+p.phase)*(9+depth*22),w+90)-45;
+      const y=wrap(p.y*(h+75) + t*(9+depth*20) + Math.sin(t*.65+p.phase)*11,h+75)-35;
+      const right = Math.max(.20, Math.min(1, (x/w-.23)/.50));
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(p.angle + t*(.18+depth*.36) + Math.sin(t*1.25+p.phase)*.65);
+      if(p.kind==='catkin'){
+        ctx.globalAlpha=(.25+depth*.30)*right;
+        ctx.strokeStyle='#f6edd5';
+        ctx.lineWidth=.8;
+        ctx.beginPath();
+        for(let j=0;j<5;j++){
+          const a=j*1.26+p.phase;
+          ctx.moveTo(0,0);ctx.quadraticCurveTo(Math.cos(a)*1.1,Math.sin(a)*2.7,Math.cos(a)*(2.5+depth*1.5),Math.sin(a)*(2.5+depth*1.5));
+        }
+        ctx.stroke();
+      } else {
+        const size=5+10*depth, turn=.38+.62*Math.abs(Math.cos(t*.74+p.phase));
+        ctx.scale(size,size*turn);
+        ctx.globalAlpha=(.24+.31*depth)*right;
+        ctx.fillStyle=p.hue;
+        ctx.beginPath();
+        ctx.moveTo(-.65,.05);
+        ctx.bezierCurveTo(-.34,-.29,.29,-.36,.63,-.10);
+        ctx.bezierCurveTo(.13,-.03,-.20,.24,-.65,.05);
+        ctx.fill();
+        ctx.strokeStyle='#dbcc9c'; ctx.lineWidth=.045;
+        ctx.beginPath();ctx.moveTo(-.49,.02);ctx.quadraticCurveTo(.09,-.13,.53,-.10);ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  function fit() {
+    const box=hero.getBoundingClientRect();
+    w=box.width;h=box.height;dpr=Math.min(window.devicePixelRatio||1,1.6);
+    const width=Math.round(w*dpr),height=Math.round(h*dpr);
+    if (canvas.width!==width || canvas.height!==height) {canvas.width=width;canvas.height=height;}
+    if(!reduced.matches) draw();
+  }
+  function tick(now){
+    if(last) t+=Math.min(40,now-last)*.001;
+    last=now;
+    draw();
+    frame=requestAnimationFrame(tick);
+  }
+  function schedule(){
+    cancelAnimationFrame(frame);last=0;
+    if(visible && !document.hidden && !reduced.matches) frame=requestAnimationFrame(tick);
+  }
+  fit();
+  if(typeof ResizeObserver==='function') new ResizeObserver(fit).observe(hero);
+  else window.addEventListener('resize',fit,{passive:true});
+  if(typeof IntersectionObserver==='function') new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;schedule();
+  }).observe(hero);
+  document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',schedule);
+  schedule();
+})();
