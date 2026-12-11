@@ -75,3 +75,47 @@ body::before{
 .gallery .media .image-action{border-radius:50%}
 #lightbox .viewer-image{border-radius:8px 11px 8px 10px}
 @media(prefers-reduced-motion:reduce){.hero-breeze{display:none}}
+
+/* Translucent silk edge, slow mist ribbons, and a clear paper panel for reading. */
+.scroll-hero{
+ background:linear-gradient(90deg,#eae0c7 0%,#eae0c7 42%,#d6d0ae7d 73%,#9ea98722 100%);
+}
+[data-theme=dark] .scroll-hero{
+ background:linear-gradient(90deg,#ede3cb 0%,#e9dec4 40%,#bec1a24a 75%,#8a9e7430 100%);
+}
+.hero-art{
+ opacity:.96;
+ mask-image:linear-gradient(90deg,#000 0 74%,#000d 85%,#0008 95%,#0005 100%);
+}
+.scroll-hero::after{
+ background:linear-gradient(90deg,#efe6cee8 0%,#efe5cdc7 26%,#efe5cd65 45%,#e4d8b915 61%,transparent 75%);
+}
+.hero-mist{
+ inset:0;filter:none;animation:none;overflow:hidden;
+}
+.hero-mist::before,.hero-mist::after{
+ content:"";position:absolute;pointer-events:none;
+}
+.hero-mist::before{
+ inset:17% -19% 9% 13%;
+ background:radial-gradient(ellipse 71% 7% at 70% 28%,#fff2d685 0,#f8edcf4f 43%,transparent 100%),
+            radial-gradient(ellipse 69% 11% at 70% 67%,#f8eed37c 0,#f4e7c343 43%,transparent 100%),
+            radial-gradient(ellipse 62% 14% at 83% 77%,#e5e0b858 0,transparent 100%);
+ animation:river-mist-fast 13s ease-in-out infinite alternate;
+}
+.hero-mist::after{
+ inset:2% -21% 3% 20%;
+ background:radial-gradient(ellipse 74% 4.5% at 72% 43%,#fff4d866 0%,#f5e9c634 49%,transparent 98%),
+            radial-gradient(ellipse 60% 11% at 49% 83%,#fff3d17a 0%,#f4e5ba2f 48%,transparent 99%);
+ animation:river-mist-fast 17s -9s ease-in-out infinite alternate-reverse;
+}
+@keyframes river-mist-fast{
+ from{transform:translate(-13%,1%) skewY(-3deg) scaleX(.93);opacity:.45}
+ to{transform:translate(10%,-4%) skewY(1deg) scaleX(1.12);opacity:.95}
+}
+.scroll-hero::before{box-shadow:inset 0 0 22px #46372636,inset 0 0 2px #927b5078}
+@media(max-width:580px){
+ .scroll-hero,[data-theme=dark] .scroll-hero{background:linear-gradient(0deg,#eee4cc 0 40%,#d4d2ac66 76%,#9ea98729 100%)}
+ .hero-art{mask-image:linear-gradient(110deg,#000 0 65%,#000a 90%,#0006 100%)}
+ .scroll-hero::after{background:linear-gradient(0deg,#eee4d1 3%,#eee4d1ed 23%,#eee4d175 52%,transparent 77%)}
+}
