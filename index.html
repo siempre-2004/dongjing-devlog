@@ -12,6 +12,17 @@
 <link rel="stylesheet" href="./scroll.css?v=ink-clouds-3">
 <script src="./theme.js"></script>
 <script src="./app.js?v=ink-depth-2" defer></script>
+<style id="field-gallery">
+#gallery .field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.2vw,44px) clamp(14px,2.5vw,32px)}
+#gallery .field-gallery .media{aspect-ratio:3/2;border-radius:14px}
+#gallery .field-gallery .media img{filter:none;object-position:50% 58%}
+#gallery .field-gallery .project:last-child .media img{object-position:50% 100%}
+#gallery .field-gallery figcaption{margin-top:15px}
+#gallery .field-gallery .project{margin:0;min-width:0}
+#gallery .editor-gallery{margin-top:40px;padding-top:18px;border-top:1px solid var(--line,#ffffff2b)}
+#gallery .editor-gallery summary{cursor:pointer;width:fit-content;padding:8px 0;margin-bottom:16px;color:var(--muted)}
+@media(max-width:620px){#gallery .field-gallery{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#case">跳到项目拆解</a>
@@ -78,8 +89,16 @@
 
 </section>
 <section class="band" id="gallery" aria-labelledby="gallery-title">
-<div class="section-head"><div><p class="kicker">卷四 · UE 开发画面</p><h2 id="gallery-title">从北门走进汴京</h2></div><p>这组三张图截自 12 月 12 至 13 日的 Unreal Engine 编辑器，记录重建后的北门、内城主街和沿河街区。</p></div>
-<div class="gallery"><figure class="project"><a class="media" href="./assets/north-gate-rebuilt-1212.webp" data-image><img src="./assets/north-gate-rebuilt-1212.webp" loading="lazy" alt="重建后的北门"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE EDITOR</span><h3>重建后的北门</h3><p>从城外看瓮城，过了外门，引道通向重建后的内侧城楼。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/main-street-1212.webp" data-image><img src="./assets/main-street-1212.webp" loading="lazy" alt="内城主街"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE EDITOR</span><h3>内城主街</h3><p>站在主街上，能顺着两侧的铺面和行道树望见远处的门楼。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/river-district-1213.webp" data-image><img src="./assets/river-district-1213.webp" loading="lazy" alt="俯瞰沿河街区"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE EDITOR</span><h3>俯瞰沿河街区</h3><p>桥连起两岸，沿河的街巷、塔和城墙在同一个视角里。</p></figcaption></figure></div></section>
+<div class="section-head"><div><p class="kicker">卷四 · 实机画面</p><h2 id="gallery-title">骑马走进汴京</h2></div><p>三张骑马测试画面和一张游戏开场截图。骑着马从石桥驶向城门，再上城墙看看关卡里的汴京。</p></div>
+<div class="gallery field-gallery">
+<figure class="project"><a class="media" href="./assets/ride-to-gate.webp" data-image><img src="./assets/ride-to-gate.webp" loading="lazy" alt="从石桥到城门"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / 骑马测试</span><h3>从石桥到城门</h3><p>桥面转入石板路，沿路能看见柳树、民居和前方的城门。</p></figcaption></figure>
+<figure class="project"><a class="media" href="./assets/city-from-wall.webp" data-image><img src="./assets/city-from-wall.webp" loading="lazy" alt="从城墙俯瞰汴京"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / 骑马测试</span><h3>从城墙俯瞰汴京</h3><p>在城墙上停下来，望向街区、宫阙和远处的塔。</p></figcaption></figure>
+<figure class="project"><a class="media" href="./assets/barbican-wall-ride.webp" data-image><img src="./assets/barbican-wall-ride.webp" loading="lazy" alt="沿墙骑过瓮城"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / 骑马测试</span><h3>沿墙骑过瓮城</h3><p>沿城墙往门楼走，右侧可以看见瓮城内的围墙和门道。</p></figcaption></figure>
+<figure class="project"><a class="media" href="./assets/bianjing-opening.webp" data-image><img src="./assets/bianjing-opening.webp" loading="lazy" alt="开场 · 汴京一瞥"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">04 / 开场镜头</span><h3>开场 · 汴京一瞥</h3><p>开场镜头掠过屋脊，旁白引用《东京梦华录》序。</p></figcaption></figure>
+</div>
+<details class="editor-gallery"><summary>展开上一批 UE 编辑器截图</summary>
+<div class="gallery"><figure class="project"><a class="media" href="./assets/north-gate-rebuilt-1212.webp" data-image><img src="./assets/north-gate-rebuilt-1212.webp" loading="lazy" alt="重建后的北门"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE EDITOR</span><h3>重建后的北门</h3><p>从城外看瓮城，过了外门，引道通向重建后的内侧城楼。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/main-street-1212.webp" data-image><img src="./assets/main-street-1212.webp" loading="lazy" alt="内城主街"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE EDITOR</span><h3>内城主街</h3><p>站在主街上，能顺着两侧的铺面和行道树望见远处的门楼。</p></figcaption></figure><figure class="project"><a class="media" href="./assets/river-district-1213.webp" data-image><img src="./assets/river-district-1213.webp" loading="lazy" alt="俯瞰沿河街区"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE EDITOR</span><h3>俯瞰沿河街区</h3><p>桥连起两岸，沿河的街巷、塔和城墙在同一个视角里。</p></figcaption></figure></div></details>
+</section>
 <section class="band" id="roadmap" aria-labelledby="roadmap-title">
 <div class="section-head"><div><p class="kicker">卷五 · 后续计划</p><h2 id="roadmap-title">接下来做什么</h2></div><p>先把城里的一段路和人物互动做成能玩的内容，水路和联机留在后面。</p></div>
 <div class="road">

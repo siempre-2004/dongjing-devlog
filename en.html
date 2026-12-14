@@ -12,6 +12,17 @@
 <link rel="stylesheet" href="./scroll.css?v=ink-clouds-3">
 <script src="./theme.js"></script>
 <script src="./app.js?v=ink-depth-2" defer></script>
+<style id="field-gallery">
+#gallery .field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.2vw,44px) clamp(14px,2.5vw,32px)}
+#gallery .field-gallery .media{aspect-ratio:3/2;border-radius:14px}
+#gallery .field-gallery .media img{filter:none;object-position:50% 58%}
+#gallery .field-gallery .project:last-child .media img{object-position:50% 100%}
+#gallery .field-gallery figcaption{margin-top:15px}
+#gallery .field-gallery .project{margin:0;min-width:0}
+#gallery .editor-gallery{margin-top:40px;padding-top:18px;border-top:1px solid var(--line,#ffffff2b)}
+#gallery .editor-gallery summary{cursor:pointer;width:fit-content;padding:8px 0;margin-bottom:16px;color:var(--muted)}
+@media(max-width:620px){#gallery .field-gallery{grid-template-columns:1fr}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#case">Skip to the case study</a>
@@ -78,8 +89,16 @@
 
 </section>
 <section class="band" id="gallery" aria-labelledby="gallery-title">
-<div class="section-head"><div><p class="kicker">04 / IN THE UE EDITOR</p><h2 id="gallery-title">From the North Gate into Bianjing</h2></div><p>Captured in Unreal Engine on December 12–13. These views show the rebuilt North Gate, a main street inside the city and the river district.</p></div>
-<div class="gallery"><figure class="project"><a class="media" href="./assets/north-gate-rebuilt-1212.webp" data-image><img src="./assets/north-gate-rebuilt-1212.webp" loading="lazy" alt="The rebuilt North Gate"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE EDITOR</span><h3>The rebuilt North Gate</h3><p>The outer enclosure frames the approach to the rebuilt inner tower.</p></figcaption></figure><figure class="project"><a class="media" href="./assets/main-street-1212.webp" data-image><img src="./assets/main-street-1212.webp" loading="lazy" alt="A main street inside Bianjing"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE EDITOR</span><h3>A main street inside Bianjing</h3><p>Shops and trees line the road toward the far gate.</p></figcaption></figure><figure class="project"><a class="media" href="./assets/river-district-1213.webp" data-image><img src="./assets/river-district-1213.webp" loading="lazy" alt="The river district from above"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE EDITOR</span><h3>The river district from above</h3><p>A bridge links the two banks, with the pagoda and city wall beyond.</p></figcaption></figure></div></section>
+<div class="section-head"><div><p class="kicker">04 / IN-GAME CAPTURES</p><h2 id="gallery-title">Riding into Bianjing</h2></div><p>Three shots from a mounted test and one from the opening sequence. The route crosses a stone bridge, reaches the gate and climbs to the city wall.</p></div>
+<div class="gallery field-gallery">
+<figure class="project"><a class="media" href="./assets/ride-to-gate.webp" data-image><img src="./assets/ride-to-gate.webp" loading="lazy" alt="Across the bridge to the gate"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / RIDING TEST</span><h3>Across the bridge to the gate</h3><p>The stone bridge leads past willows and houses toward the gate. Supports and paving frame the ride into the city.</p></figcaption></figure>
+<figure class="project"><a class="media" href="./assets/city-from-wall.webp" data-image><img src="./assets/city-from-wall.webp" loading="lazy" alt="Bianjing from the wall"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / RIDING TEST</span><h3>Bianjing from the wall</h3><p>A pause on the wall opens a view across the rooftops to the palace and a distant pagoda.</p></figcaption></figure>
+<figure class="project"><a class="media" href="./assets/barbican-wall-ride.webp" data-image><img src="./assets/barbican-wall-ride.webp" loading="lazy" alt="Riding above the barbican"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / RIDING TEST</span><h3>Riding above the barbican</h3><p>The approach to the gatehouse runs along the wall, with the enclosure visible to the right.</p></figcaption></figure>
+<figure class="project"><a class="media" href="./assets/bianjing-opening.webp" data-image><img src="./assets/bianjing-opening.webp" loading="lazy" alt="Opening shot · A glimpse of Bianjing"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">04 / OPENING SEQUENCE</span><h3>Opening shot · A glimpse of Bianjing</h3><p>The camera passes over the roofs while the narration quotes the preface to The Eastern Capital: A Dream of Splendor.</p></figcaption></figure>
+</div>
+<details class="editor-gallery"><summary>Show the earlier UE editor captures</summary>
+<div class="gallery"><figure class="project"><a class="media" href="./assets/north-gate-rebuilt-1212.webp" data-image><img src="./assets/north-gate-rebuilt-1212.webp" loading="lazy" alt="The rebuilt North Gate"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">01 / UE EDITOR</span><h3>The rebuilt North Gate</h3><p>The outer enclosure frames the approach to the rebuilt inner tower.</p></figcaption></figure><figure class="project"><a class="media" href="./assets/main-street-1212.webp" data-image><img src="./assets/main-street-1212.webp" loading="lazy" alt="A main street inside Bianjing"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">02 / UE EDITOR</span><h3>A main street inside Bianjing</h3><p>Shops and trees line the road toward the far gate.</p></figcaption></figure><figure class="project"><a class="media" href="./assets/river-district-1213.webp" data-image><img src="./assets/river-district-1213.webp" loading="lazy" alt="The river district from above"><span class="image-action" aria-hidden="true">↗</span></a><figcaption><span class="index">03 / UE EDITOR</span><h3>The river district from above</h3><p>A bridge links the two banks, with the pagoda and city wall beyond.</p></figcaption></figure></div></details>
+</section>
 <section class="band" id="roadmap" aria-labelledby="roadmap-title">
 <div class="section-head"><div><p class="kicker">05 / ROADMAP</p><h2 id="roadmap-title">What comes next</h2></div><p>Sequenced by development priority, with no public release dates.</p></div>
 <div class="road">
