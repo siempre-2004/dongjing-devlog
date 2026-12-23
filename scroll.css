@@ -155,3 +155,35 @@ body::after{
  body::before{opacity:.18}
  body::after{opacity:.14}
 }
+
+/* North gate pencil study, traced from the playable bridge approach. */
+.scroll-hero,[data-theme=dark] .scroll-hero{
+  min-height:clamp(445px,46vw,645px);background:#fcf0e0;
+  border:0;border-radius:3px;box-shadow:0 5px 19px #2a211410;
+}
+.scroll-hero::after{display:none}
+.scroll-hero::before{box-shadow:inset 0 0 0 1px #79533318}
+.scroll-hero .hero-art{
+  inset:auto 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:52% 96%;
+  mask-image:linear-gradient(90deg,transparent 0%,#0001 11%,#0008 24%,#000 37%);
+  opacity:1;
+}
+.scroll-copy{padding:clamp(38px,4.5vw,66px);max-width:51%}
+.scroll-copy h1:lang(zh){font-size:clamp(3.2rem,6.7vw,6.45rem);white-space:nowrap;letter-spacing:.025em}
+.scroll-copy h1:lang(en){font-size:clamp(3rem,5.1vw,4.95rem);letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.scroll-lede{max-width:30ch}
+.hero-actions{flex-wrap:wrap}
+.hero-credit{background:#fcf0e0da;font:11px/1.5 var(--serif);color:#604d39;letter-spacing:.05em}
+@media(max-width:860px){
+ .scroll-hero{display:flex;flex-direction:column;min-height:0}
+ .scroll-copy{max-width:100%;padding:30px 6% 0}
+ .scroll-copy h1:lang(zh){font-size:clamp(2rem,10vw,4.1rem)}
+ .scroll-copy h1:lang(en){font-size:clamp(2.25rem,8vw,4rem)}
+ .scroll-lede{max-width:48ch}
+ .scroll-hero .hero-art{
+  position:relative;inset:auto;order:2;width:100%;height:auto;aspect-ratio:3/2;
+  mask-image:linear-gradient(transparent,#000 23%);margin-top:-6%;
+ }
+ .hero-credit{position:static;order:3;align-self:flex-end;margin-right:6%;padding:7px 0 12px}
+ .seal-hero{display:none}
+}
