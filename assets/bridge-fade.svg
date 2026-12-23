@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" preserveAspectRatio="none">
+  <!-- Keep the upper sky, outer willow and bridge approach soft. -->
+  <defs>
+    <filter id="wash" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="600" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".011 .02" numOctaves="3" seed="33" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="49 39"/>
+    </filter>
+    <linearGradient id="vertical" x2="0" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset="0.016" stop-color="white" stop-opacity="0.146"/>
+      <stop offset="0.032" stop-color="white" stop-opacity="0.5"/>
+      <stop offset="0.048" stop-color="white" stop-opacity="0.854"/>
+      <stop offset="0.064" stop-color="white" stop-opacity="1"/>
+      <stop offset="0.936" stop-color="white" stop-opacity="1"/>
+      <stop offset="0.952" stop-color="white" stop-opacity="0.854"/>
+      <stop offset="0.968" stop-color="white" stop-opacity="0.5"/>
+      <stop offset="0.984" stop-color="white" stop-opacity="0.146"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="horizontal" x2="1" y2="0">
+      <stop offset="0.13" stop-color="black" stop-opacity="1"/>
+      <stop offset="0.16" stop-color="black" stop-opacity="0.85"/>
+      <stop offset="0.19" stop-color="black" stop-opacity="0.5"/>
+      <stop offset="0.22" stop-color="black" stop-opacity="0.15"/>
+      <stop offset="0.25" stop-color="black" stop-opacity="0"/>
+      <stop offset="0.935" stop-color="black" stop-opacity="0"/>
+      <stop offset="0.951" stop-color="black" stop-opacity="0.146"/>
+      <stop offset="0.967" stop-color="black" stop-opacity="0.5"/>
+      <stop offset="0.984" stop-color="black" stop-opacity="0.854"/>
+      <stop offset="1" stop-color="black" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="edges" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="600">
+      <rect width="900" height="600" fill="url(#vertical)"/>
+      <rect width="900" height="600" fill="url(#horizontal)"/>
+    </mask>
+  </defs>
+  <g mask="url(#edges)">
+  <g fill="white" filter="url(#wash)">
+    <path d="M239 258 C216 145 281 99 376 113 S483 79 607 120 Q651 152 745 151 Q811 159 791 276 C830 401 785 460 699 476 S555 588 464 557 Q386 491 279 487 C205 453 257 344 239 258Z"/>
+    <path opacity=".56" d="M218 356 Q281 285 249 188 C277 102 403 70 552 115 S795 88 819 255 Q820 333 764 432 C731 505 607 453 543 559 Q435 585 337 513 C244 449 205 495 218 356Z"/>
+  </g>
+  </g>
+</svg>
